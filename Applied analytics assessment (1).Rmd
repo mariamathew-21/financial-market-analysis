@@ -1,0 +1,321 @@
+---
+title: "Data-Driven Decisions: Uncovering Insights Through Statistical Analysis"
+subtitle: "An Application of Statistical Methods to Real-World Data"
+author: "Vaishnavi kasireddy - s4122884 , Maria Rani Mathew - s4111583"
+date: "Last updated: `r format(Sys.time(), '%d %B, %Y')`"
+output: 
+   slidy_presentation:
+    font_adjustment: 0
+    highlight: haddock
+    mathjax: "default"
+    df_print: paged
+---
+
+```{r setup, include=FALSE}
+# Loading necessary libraries
+library(readr)
+library(ggplot2) 
+library(dplyr)  
+library(knitr) 
+library(pagedown)
+knitr::opts_chunk$set(
+	fig.align = "center",
+	message = FALSE,
+	warning = FALSE
+)
+
+## Reading the user behavior dataset from a CSV file
+data <- read_csv("C:/Users/Varshitha Kasireddy/OneDrive/Documents/user_behavior_dataset.csv") 
+
+```
+
+# 2. **Introduction**
+
+* **Context**: In today's digital age, understanding how users interact with platforms is crucial for businesses looking to improve user engagement and optimize performance. By gaining insights into user behavior, companies can enhance the overall user experience, drive greater engagement, and boost platform efficiency.
+
+* **Purpose**: The aim of this analysis is to uncover trends in user behavior, focusing on key factors such as session duration, device usage, and engagement levels.
+
+* **Data Source**: This investigation uses a dataset from Kaggle, which includes user interactions across different platforms, session data, and other relevant user metrics.
+
+**Problem Statement**
+
+This analysis aims to uncover what drives user engagement on digital platforms. By diving into the data, we’ll explore how different devices and platforms affect engagement levels, and how session length influences user behavior. We’ll also look at trends in how users interact based on their demographics. The ultimate goal is to gather insights that can help businesses fine-tune their platforms, create better user experiences, and boost engagement.
+
+# 3. **Data Overview**
+
+**Data Source**: The data for this analysis comes from Kaggle, a platform that provides open-access datasets. It’s licensed under a Creative Commons License, meaning it’s free to use for public purposes. The dataset contains information about user behavior, such as device usage and daily app interactions. You can check out the dataset here: https://www.kaggle.com/datasets/valakhorasani/mobile-device-usage-and-user-behavior-dataset
+
+**Details of the data**: The dataset includes the following variables:
+
+*  **User ID**: A unique code that identifies each user.
+*  **Device Model**: The specific model of the device used by the user, like "iPhone 12" or "Samsung Galaxy S21."
+*  **Operating System**: The operating system on the device, such as Android or iOS.
+*  **App Usage Time (min/day)**: The average time users spend on apps each day, measured in minutes.
+*  **Screen On Time (hours/day)**: How long the device screen is active each day, in hours.
+*  **Battery Drain (mAh/day)**: The total amount of battery used per day, measured in milliampere-hours (mAh).
+*  **Number of Apps Installed**: The total number of apps installed on each user’s device.
+*  **Data Usage (MB/day)**: The amount of mobile data consumed per day, measured in megabytes.
+*  **Demographic Data**: The age and gender of each user.
+*  **User Behavior Class**: A classification based on user activity, such as "heavy user" or "light user."
+
+**Data Collection Method**:
+
+The data was gathered by tracking user activity on mobile devices through logging software. This software recorded details like how much time users spent on apps, how much data they used, and other interactions. The data was then aggregated by contributors on Kaggle and made available as a public dataset.
+
+**Sampling Method**:
+
+The dataset seems to be based on convenience sampling. In other words, the data comes from users who allowed their behavior to be tracked, rather than a carefully selected group. Because of this, the sample might not represent the entire population, as it only includes those who opted in.
+
+**Data Analysis and Preprocessing**
+
+**Important Variables**:
+
+The dataset used in this analysis consists of 700 observations and 11 variables. Below are the key variables considered for this study:
+
+* **User ID**: A unique identifier for each user, crucial for distinguishing individual data points.
+* **Device Model**: The model of the device used by the user (e.g., Google Pixel 5, iPhone 12).
+* **Operating System**: The operating system on the device, such as Android or iOS.
+* **App Usage Time (min/day)**: Average daily app usage, measured in minutes, representing user engagement.
+* **Screen On Time (hours/day)**: How long the device screen is active each day, measured in hours.
+* **Battery Drain (mAh/day)**: The total battery usage per day in milliampere-hours.
+* **Number of Apps Installed**: The total number of apps installed on each user’s device.
+* **Data Usage (MB/day)**: Amount of mobile data consumed per day, in megabytes.
+* **Age**: The user's age.
+* **Gender**: The user's gender, either "Male" or "Female."
+* **User Behavior Class**: A categorical variable indicating user behavior
+
+**Data Preprocessing and Justification**:
+
+**Handling Missing Values**: No missing values were present in the dataset, as all variables contain complete data.
+
+**Standardizing Units**: All relevant units for app usage, screen on time, and data usage were already consistent across the dataset.
+
+**User Behavior Classification**: Users were already classified into behavior categories based on activity levels.
+
+These preprocessing steps ensure that the dataset is clean and ready for analysis without significant adjustments, enhancing the ease of replicability.
+
+# 4. **Data Analysis**
+
+**Summarization of Key Variables**:
+
+* The dataset includes important variables such as App Usage Time, Screen On Time, Battery Drain, Number of Apps Installed, and Data Usage. These variables provide insights into user behavior and device performance.
+
+**Visualizations and Insights**:
+
+In this analysis, we are using three distributions to explore user behavior:
+
+* The histogram of App Usage Time reveals the distribution of daily app usage among users, indicating whether most users are light or heavy app users.
+* The boxplot of Battery Drain by User Behavior Class illustrates how battery consumption varies among different user categories, highlighting potential issues for heavy users.
+* The scatter plot comparing Data Usage and App Usage Time shows any correlation between the time spent on apps and data consumed, which can inform strategies for optimizing data usage.
+
+**Handling Data Issues**:
+
+**Dealing with Missing Data**:
+
+* The first step was to look for any missing values in important variables. If any rows had missing data in App Usage Time, those were removed. This helped ensure that the analysis was accurate and reliable, preventing any bias that could come from incomplete information.
+
+**Handling Outliers**:
+
+* Next, the focus was on identifying outliers in App Usage Time that could distort the results. The Interquartile Range (IQR) method was used to find these outliers. Any values that fell below Q1 - 1.5 × IQR or above Q3+1.5×IQR were flagged as outliers and removed from the dataset. This step was crucial for creating a clearer picture of typical user behavior and ensuring that the findings were trustworthy.
+
+**Conclusion**:
+
+The investigation focused on analyzing important variables like app usage time, battery drain, and user behavior classification. Various visualizations, such as histograms and boxplots, were used to reveal trends and patterns in the data. To maintain data quality, any missing values were addressed, and outliers were removed using the Interquartile Range (IQR) method. This approach helped clarify user behavior and improve insights into application performance.
+
+# **Descriptive Statistics and Visualizations**
+
+```{r}
+#Summarising important variables
+summary_stats <- data %>%
+  summarise(
+    Min_App_Usage = min(`App Usage Time (min/day)`, na.rm = TRUE),  
+    Q1_App_Usage = quantile(`App Usage Time (min/day)`, probs = .25, na.rm = TRUE),
+    Median_App_Usage = median(`App Usage Time (min/day)`, na.rm = TRUE),
+    Q3_App_Usage = quantile(`App Usage Time (min/day)`, probs = .75, na.rm = TRUE),
+    Max_App_Usage = max(`App Usage Time (min/day)`, na.rm = TRUE),
+    Mean_App_Usage = mean(`App Usage Time (min/day)`, na.rm = TRUE),
+    SD_App_Usage = sd(`App Usage Time (min/day)`, na.rm = TRUE),
+    n = n(),
+    Missing_App_Usage = sum(is.na(`App Usage Time (min/day)`))
+  )
+
+# Printing the summary table
+knitr::kable(summary_stats)
+
+#Visualization
+
+# a. Using a Histogram to Illustrate App Usage Time Distribution
+ggplot(data, aes(x = `App Usage Time (min/day)`)) + 
+  geom_histogram(binwidth = 10, fill = "blue", alpha = 0.7, color = "black") +
+  labs(title = "Distribution of App Usage Time (min/day)", 
+       x = "App Usage Time (min/day)", 
+       y = "Frequency")
+
+# b. Boxplot Illustrating Battery Drain Across Different User Behavior Classes
+ggplot(data, aes(x = `User Behavior Class`, y = `Battery Drain (mAh/day)`)) +  
+  geom_boxplot(fill = "lightgreen", outlier.colour = "red", outlier.shape = 16) +
+  labs(title = "Battery Drain by User Behavior Class", 
+       x = "User Behavior Class", 
+       y = "Battery Drain (mAh/day)")
+
+# c. Scatter Plot Comparing Data Usage and App Usage Time
+ggplot(data, aes(x = `App Usage Time (min/day)`, y = `Data Usage (MB/day)`)) +  
+  geom_point(aes(color = `Operating System`), alpha = 0.6) +
+  labs(title = "Data Usage vs. App Usage Time", 
+       x = "App Usage Time (min/day)", 
+       y = "Data Usage (MB/day)") +
+  theme(legend.position = "top")
+
+# Removing rows with missing values in App Usage Time
+data <- data %>% filter(!is.na(`App Usage Time (min/day)`))
+
+# Detecting Outliers with the Interquartile Range (IQR) Method
+Q1 <- quantile(data$`App Usage Time (min/day)`, 0.25) 
+Q3 <- quantile(data$`App Usage Time (min/day)`, 0.75)
+IQR <- Q3 - Q1
+
+# Removing outliers from App Usage Time
+data <- data %>% filter(`App Usage Time (min/day)` >= (Q1 - 1.5 * IQR) & 
+                        `App Usage Time (min/day)` <= (Q3 + 1.5 * IQR))
+
+```
+
+# 6. **Categorical Association Analysis**
+
+**1. Formulating Hypotheses**
+
+ **Null Hypothesis (H0)**: There is no association between the operating system and user behavior class, meaning that the distribution of user behavior classes is consistent across different operating systems.
+ 
+ **Alternative Hypothesis (H1)**: There is an association between the operating system and user behavior class, indicating that the distribution of user behavior classes varies across different operating systems.
+
+**2. Performing the Chi-Square Test**
+
+We created a contingency table to examine the relationship between the operating system and user behavior class. A Chi-Square test was conducted to assess whether there is a significant association between these two categorical variables.
+
+**3. Checking Assumptions for Chi-Square Test**
+
+**Independence**: Each observation in the dataset must be independent of the others, which is generally ensured by the design of the study.
+
+** Expected Frequency**: Each cell in the contingency table should have an expected frequency of at least 5 to validate the results of the Chi-Square test.
+
+**4. Analyzing the Results**
+
+The results of the Chi-Square test provide several key statistics:
+
+ **Chi-squared statistic**: This indicates the magnitude of the association between the variables.
+ 
+ **Degrees of freedom (df)**: This is calculated as the number of categories minus one.
+ 
+ **p-value**: This value tells us the probability of observing the data under the null hypothesis.
+If the p-value is less than 0.05, we reject the null hypothesis, which indicates a significant association between the operating system and user behavior class.
+
+```{r}
+# Converting relevant variables to factor data type
+data$`Operating System` <- as.factor(data$`Operating System`)
+data$`User Behavior Class` <- as.factor(data$`User Behavior Class`)
+
+# Creating a contingency table
+contingency_table <- table(data$`Operating System`, data$`User Behavior Class`)
+
+# Performing the Chi-Square test
+chi_square_test <- chisq.test(contingency_table)
+
+# Viewing the test results
+chi_square_test
+```
+
+# 7. **Regression Analysis**
+**1. Formulating Hypotheses**
+
+* **Null Hypothesis (H0)**: There is no significant relationship between app usage time and the independent variables (Age and Operating System).
+
+* **Alternative Hypothesis (H1)**: There is a significant relationship between app usage time and at least one of the independent variables.
+
+**2. Fitting the Linear Regression Model**
+
+We fitted a linear regression model to explore how Age and Operating System affect app usage time. This model provides insights into the predictive power of these independent variables.
+
+**3. Checking Assumptions for Regression Analysis**
+
+We assessed several critical assumptions to validate the regression analysis:
+
+* **Linearity**: The relationship between the independent variables and app usage time should be linear.
+* **Homoscedasticity**: The variance of the residuals should be constant across all levels of the independent variables.
+* **Normality of Residuals**: The residuals should be approximately normally distributed.
+* **Independence**: The observations in the dataset should be independent of each other.
+
+**4. Analyzing the Results**
+
+The regression output provides several key statistics:
+
+* **Coefficients**: These represent the estimated effect of Age and Operating System on app usage time.
+* **p-values**: Each coefficient's p-value indicates the statistical significance of that variable's effect. A p-value below 0.05 for any coefficient suggests a significant impact on app usage time. For example, a significant p-value for Age would indicate that age influences how long users engage with the app.
+
+**5. Conclusion**
+
+If we find significant coefficients in our regression model, it implies that Age and/or Operating System have a notable effect on app usage time. This information can guide app development and marketing strategies by identifying which factors most significantly influence user engagement.
+
+```{r}
+# Fitting a regression model to predict App Usage Time based on Age and Operating System
+model <- lm(`App Usage Time (min/day)` ~ Age + `Operating System`, data = data)
+
+# Viewing the summary of the regression model
+summary(model)
+
+# Verify model assumptions: Linearity and Homoscedasticity
+par(mfrow = c(2, 2))
+plot(model)
+
+# Assessing the Normality of Residuals
+shapiro.test(residuals(model))
+```
+
+# 8. Discussion of Findings and Future Directions
+
+**Major Findings of the Investigation**
+
+In this investigation, we discovered some interesting insights about user behavior on mobile platforms:
+
+  **1. User Engagement Trends**: The analysis revealed distinct patterns in user behavior based on device type and demographics. Heavy users tended to spend significantly more time on apps and had higher data usage compared to light users. This insight can help companies tailor their platforms to meet the needs of different user segments.
+
+  **2. Battery Drain and User Behavior**: The boxplot analysis indicated that heavy users experienced considerably higher battery drain. This suggests that optimizing app performance could enhance user satisfaction, particularly for those who engage extensively with applications.
+
+  **3. Correlation Between App Usage and Data Consumption**: The scatter plot showed a positive correlation between app usage time and data consumption, highlighting the importance of efficient data management strategies for users.
+
+**Strengths and Limitations**
+
+**Strengths**:
+
+* **Comprehensive Dataset**: The dataset provided a rich array of variables, enabling a multifaceted analysis of user behavior across different devices and demographics.
+
+* **Visual Insights**: The use of various visualizations (histograms, boxplots, scatter plots) effectively illustrated trends and facilitated easier understanding of complex data.
+
+**Limitations:**
+
+* **Convenience Sampling**: The dataset's reliance on convenience sampling may limit the generalizability of the findings, as it only includes users who opted in to data tracking.
+
+* **Potential Bias**: The absence of missing values strengthens the data integrity, but it doesn't account for potential biases inherent in user behavior, such as users who may not represent the broader population.
+
+**Directions for Future Investigations**
+
+* **Broader Sample**: Future studies should consider using a more representative sample to enhance the findings' applicability across different user demographics and behaviors.
+
+* **Longitudinal Studies**: Conducting longitudinal studies could provide insights into how user behavior evolves over time, offering a more dynamic understanding of engagement patterns.
+
+* **In-Depth Device Analysis**: A deeper dive into device-specific behaviors could yield valuable insights, particularly in optimizing apps for different operating systems and device models.
+
+**Final Conclusion**
+
+In conclusion, our investigation highlighted the significant relationships between user engagement, device usage, and behavior classification. The key takeaway is that understanding user behavior is crucial for businesses aiming to enhance user experience and engagement on digital platforms. By recognizing the factors that influence app usage and data consumption, companies can implement strategies that cater to the diverse needs of their users, ultimately driving greater engagement and satisfaction.
+
+# 9. References:
+
+1. RMIT University. Week 10 Learning Materials / Activities [Online]. Available: https://rmit.instructure.com/courses/124219/pages/week-10-learning-materials-slash-activities?module_item_id=6322135
+
+2. RMIT University. Week 11 Learning Materials / Activities [Online]. Available: https://rmit.instructure.com/courses/124219/pages/week-11-learning-materials-slash-activities?module_item_id=6322139
+
+3. RMIT University. Week 10 In-Class Tutorial [Online]. Available: https://rmit.instructure.com/courses/124219/pages/week-10-in-class-tutorial?module_item_id=6322137
+
+4. Astral Theory. MATH1324 Module 09: Linear Regression [Online]. Available: https://astral-theory-157510.appspot.com/secured/MATH1324_Module_09.html#Linear_Regression
+
+5. Astral Theory. MATH1324 Module 08 [Online]. Available: https://astral-theory-157510.appspot.com/secured/MATH1324_Module_08.html
